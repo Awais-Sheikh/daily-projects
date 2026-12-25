@@ -1,7 +1,7 @@
-# Day 002 – Calculator
+# Day 002 – Gold Calculator
 
-A simple calculator that adds, subtracts, multiplies and divides two numbers.
+A responsive calculator with a keypad, calculation history line and keyboard support.
 
 **Built with:** HTML, CSS, JavaScript
 
-**What it practises:** reading input values, `if` conditions, button events and handling invalid input.
+**What it practises:** CSS Grid, button and keyboard events, state variables and handling errors such as division by zero.

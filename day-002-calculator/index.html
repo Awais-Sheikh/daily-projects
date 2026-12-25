@@ -3,60 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculator – Awais Sheikh</title>
+<title>Gold Calculator – Awais Sheikh</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0a08;font-family:system-ui,Arial,sans-serif}
-.calc{width:min(320px,92vw);padding:20px;border:1px solid #9c7a22;border-radius:18px;background:#15120b}
-input{box-sizing:border-box;width:100%;margin-bottom:14px;padding:12px;font-size:22px;text-align:right;border:1px solid #9c7a22;border-radius:10px;background:#0b0a08;color:#ffe9a3}
-.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-button{padding:14px;font-size:20px;border:0;border-radius:10px;background:#2a230f;color:#ffe9a3;cursor:pointer}
-button:hover{background:#9c7a22}
-#result{text-align:center;color:#f5ecd0;font-size:22px;min-height:30px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at top,#3a2c0b,#050505 65%);font-family:system-ui,"Segoe UI",sans-serif;color:#fff4cf}
+.calc{width:min(380px,100%);padding:22px;border-radius:30px;background:linear-gradient(160deg,#1c180f,#0a0906);border:1px solid #b8912f;box-shadow:0 30px 70px #000,0 0 40px #d4af3733}
+h1{margin:0 0 16px;text-align:center;font:600 15px Georgia,serif;letter-spacing:5px;color:#e8c65a}
+.screen{background:#000;border-radius:18px;padding:16px;text-align:right;border:1px solid #4a3a12;margin-bottom:18px}
+#history{min-height:20px;color:#9d8a55;font-size:14px;overflow-wrap:anywhere}
+#display{font-size:44px;font-weight:300;overflow-x:auto;white-space:nowrap}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+button{height:64px;border:0;border-radius:18px;font-size:23px;cursor:pointer;color:#fff4cf;background:linear-gradient(#2b2619,#1a170f);box-shadow:0 4px 0 #000,inset 0 1px #ffffff14;transition:transform .08s,filter .15s}
+button:hover{filter:brightness(1.3)}
+button:active{transform:translateY(3px);box-shadow:none}
+.fn{color:#e8c65a}
+.op{background:linear-gradient(#5a4516,#3b2d0d);color:#ffe9a3}
+.eq{background:linear-gradient(135deg,#ffe9a3,#c99b2c);color:#171104;font-weight:700}
+.zero{grid-column:span 2}
+p{margin:16px 0 0;text-align:center;font-size:12px;letter-spacing:2px;color:#8f7a3e}
 </style>
 </head>
 <body>
 <main class="calc">
-<input id="a" type="number" placeholder="First number" aria-label="First number">
-<input id="b" type="number" placeholder="Second number" aria-label="Second number">
-<div class="row">
-<button data-op="+">+</button>
-<button data-op="-">−</button>
-<button data-op="*">×</button>
-<button data-op="/">÷</button>
+<h1>GOLD CALCULATOR</h1>
+<div class="screen"><div id="history"></div><div id="display" aria-live="polite">0</div></div>
+<div class="keys">
+<button class="fn" data-k="C">AC</button><button class="fn" data-k="back">⌫</button><button class="fn" data-k="%">%</button><button class="op" data-k="/">÷</button>
+<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="*">×</button>
+<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="-">−</button>
+<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
+<button class="zero" data-k="0">0</button><button data-k=".">.</button><button class="eq" data-k="=">=</button>
 </div>
-<p id="result"></p>
+<p>BY AWAIS SHEIKH</p>
 </main>
 <script>
-function calculate(op) {
-  const first = document.getElementById("a").value;
-  const second = document.getElementById("b").value;
-  const result = document.getElementById("result");
+const display = document.getElementById("display");
+const history = document.getElementById("history");
+const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+let current = "0", previous = null, operator = null, fresh = false;
 
-  if (first === "" || second === "") {
-    result.textContent = "Enter both numbers";
-    return;
-  }
-
-  const a = Number(first);
-  const b = Number(second);
-  let answer;
-
-  if (op === "+") answer = a + b;
-  if (op === "-") answer = a - b;
-  if (op === "*") answer = a * b;
-  if (op === "/") {
-    if (b === 0) {
-      result.textContent = "Cannot divide by zero";
-      return;
-    }
-    answer = a / b;
-  }
-
-  result.textContent = "Result: " + Number(answer.toFixed(8));
+function compute(a, b, op) {
+  if (op === "+") return a + b;
+  if (op === "-") return a - b;
+  if (op === "*") return a * b;
+  return b === 0 ? NaN : a / b;
 }
 
-document.querySelectorAll("button").forEach(button => {
-  button.addEventListener("click", () => calculate(button.dataset.op));
+const format = n => Number.isFinite(n) ? String(Number(n.toPrecision(12))) : "Error";
+
+function press(key) {
+  if (current === "Error" && key !== "C") press("C");
+  if (/^\d$/.test(key)) {
+    if (!operator && fresh) history.textContent = "";
+    current = fresh || current === "0" ? key : current + key;
+    fresh = false;
+  } else if (key === ".") {
+    if (fresh) { current = "0."; fresh = false; }
+    else if (!current.includes(".")) current += ".";
+  } else if (key === "C") {
+    current = "0"; previous = operator = null; fresh = false; history.textContent = "";
+  } else if (key === "back") {
+    if (!fresh) current = current.slice(0, -1) || "0";
+    if (current === "-") current = "0";
+  } else if (key === "%") {
+    current = format(Number(current) / 100);
+    fresh = false;
+  } else if (key === "=") {
+    if (!operator) return;
+    history.textContent = `${previous} ${symbols[operator]} ${current} =`;
+    current = format(compute(Number(previous), Number(current), operator));
+    previous = operator = null; fresh = true;
+  } else {
+    if (operator && !fresh) current = format(compute(Number(previous), Number(current), operator));
+    previous = current; operator = key; fresh = true;
+    history.textContent = `${previous} ${symbols[key]}`;
+  }
+  display.textContent = current;
+  display.scrollLeft = display.scrollWidth;
+}
+
+document.querySelectorAll("button").forEach(b =>
+  b.addEventListener("click", () => { press(b.dataset.k); b.blur(); }));
+
+document.addEventListener("keydown", e => {
+  const map = { Enter: "=", Backspace: "back", Escape: "C" };
+  const key = map[e.key] || e.key;
+  if (/^[\d.+\-*/%=]$/.test(key) || key === "back" || key === "C") {
+    e.preventDefault();
+    press(key);
+  }
 });
 </script>
 </body>

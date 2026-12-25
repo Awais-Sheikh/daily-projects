@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awais Sheikh – GitHub Projects</title>
+<style>
+body{margin:0;padding:32px 16px;background:#0b0a08;color:#f5ecd0;font-family:system-ui,Arial,sans-serif}
+main{max-width:900px;margin:auto}
+h1{text-align:center;color:#e8c65a;font-family:Georgia,serif}
+#status{text-align:center}
+#list{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{display:block;border:1px solid #9c7a22;border-radius:12px;padding:18px;text-decoration:none;color:inherit;background:#15120b}
+.card:hover{border-color:#ffe9a3}
+.card h2{margin:0 0 8px;font-size:18px;color:#ffe9a3;overflow-wrap:anywhere}
+small{color:#c9a94f}
+</style>
+</head>
+<body>
+<main>
+<h1>My GitHub Projects</h1>
+<p id="status">Loading…</p>
+<div id="list"></div>
+</main>
+<script>
+const user = "Awais-Sheikh";
+const status = document.getElementById("status");
+const list = document.getElementById("list");
+
+function add(parent, tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+
+async function load() {
+  try {
+    const res = await fetch(`https://api.github.com/users/${user}/repos?sort=updated&per_page=100`);
+    if (!res.ok) throw new Error(res.status);
+    const repos = await res.json();
+    repos.forEach(repo => {
+      const card = add(list, "a", "");
+      card.className = "card";
+      card.href = repo.html_url;
+      add(card, "h2", repo.name);
+      add(card, "p", repo.description || "No description yet.");
+      add(card, "small", repo.language || "Docs");
+    });
+    status.textContent = `${repos.length} public repositories`;
+  } catch (e) {
+    status.textContent = "Could not load projects. Please try again later.";
+  }
+}
+load();
+</script>
+</body>
+</html>

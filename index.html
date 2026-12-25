@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator – Awais Sheikh</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0a08;font-family:system-ui,Arial,sans-serif}
+.calc{width:min(320px,92vw);padding:20px;border:1px solid #9c7a22;border-radius:18px;background:#15120b}
+input{box-sizing:border-box;width:100%;margin-bottom:14px;padding:12px;font-size:22px;text-align:right;border:1px solid #9c7a22;border-radius:10px;background:#0b0a08;color:#ffe9a3}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+button{padding:14px;font-size:20px;border:0;border-radius:10px;background:#2a230f;color:#ffe9a3;cursor:pointer}
+button:hover{background:#9c7a22}
+#result{text-align:center;color:#f5ecd0;font-size:22px;min-height:30px}
+</style>
+</head>
+<body>
+<main class="calc">
+<input id="a" type="number" placeholder="First number" aria-label="First number">
+<input id="b" type="number" placeholder="Second number" aria-label="Second number">
+<div class="row">
+<button data-op="+">+</button>
+<button data-op="-">−</button>
+<button data-op="*">×</button>
+<button data-op="/">÷</button>
+</div>
+<p id="result"></p>
+</main>
+<script>
+function calculate(op) {
+  const first = document.getElementById("a").value;
+  const second = document.getElementById("b").value;
+  const result = document.getElementById("result");
+
+  if (first === "" || second === "") {
+    result.textContent = "Enter both numbers";
+    return;
+  }
+
+  const a = Number(first);
+  const b = Number(second);
+  let answer;
+
+  if (op === "+") answer = a + b;
+  if (op === "-") answer = a - b;
+  if (op === "*") answer = a * b;
+  if (op === "/") {
+    if (b === 0) {
+      result.textContent = "Cannot divide by zero";
+      return;
+    }
+    answer = a / b;
+  }
+
+  result.textContent = "Result: " + Number(answer.toFixed(8));
+}
+
+document.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => calculate(button.dataset.op));
+});
+</script>
+</body>
+</html>

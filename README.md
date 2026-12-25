@@ -1,7 +1,7 @@
-# Daily Projects
+# Day 002 – Calculator
 
-My coding projects and learning journey.
+A simple calculator that adds, subtracts, multiplies and divides two numbers.
 
-| Day | Project | Skills |
-|---|---|---|
-| 001 | [My GitHub Projects Page](./day-001-github-projects) | HTML, CSS, JavaScript, API |
+**Built with:** HTML, CSS, JavaScript
+
+**What it practises:** reading input values, `if` conditions, button events and handling invalid input.

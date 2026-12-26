@@ -1,0 +1,19 @@
+﻿ID,Test case,Steps,Expected result,Actual result,Status (Pass/Fail)
+TC01,Addition,7 + 8 =,15,15 (history: 7 + 8 =),Pass
+TC02,Subtraction,5 - 9 =,-4,-4 (history: 5 − 9 =),Pass
+TC03,Multiplication,12 × 3 =,36,36 (history: 12 × 3 =),Pass
+TC04,Division,20 ÷ 4 =,5,5 (history: 20 ÷ 4 =),Pass
+TC05,Decimal addition,0.1 + 0.2 =,0.3,0.3 (history: 0.1 + 0.2 =),Pass
+TC06,Divide by zero,8 ÷ 0 =,Error,Error (history: 8 ÷ 0 =),Pass
+TC07,Recover after error,"After Error, press 5",5,5,Pass
+TC08,Two decimal points,Press 1 . . 5,1.5,1.5,Pass
+TC09,Leading zero,Press 0 0 7,7,7,Pass
+TC10,Percentage,50 %,0.5,0.5,Pass
+TC11,Backspace,123 then ⌫,12,12,Pass
+TC12,Backspace on one digit,5 then ⌫,0,0,Pass
+TC13,All clear,9 + 4 then AC,0 and empty history,0,Pass
+TC14,Chain calculation,2 + 3 × 4 =,20 (left to right),20 (history: 5 × 4 =),Pass
+TC15,Change operator,6 + × 2 =,12,12 (history: 6 × 2 =),Pass
+TC16,Decimal after result,2 + 2 = then .,0. and empty history,0. (history: 2 + 2 =),Fail
+TC17,Keyboard input,Type 9*9 then Enter,81,81 (history: 9 × 9 =),Pass
+TC18,Mobile view,Open on a phone,"All buttons visible, no sideways scroll","All buttons visible, no sideways scroll (375px emulated)",Pass
